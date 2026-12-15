@@ -1,52 +1,64 @@
-## ATM Finite State Machine
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> P0
+    P0 --> P1: wrong
+    P1 --> P2: wrong
+    P2 --> L: wrong
+    P0 --> M: correct
+    P1 --> M: correct
+    P2 --> M: correct
+    L --> L: locked (final)
+```
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> M
+    M --> M: Check Balance
+    M --> W: Cash Out
+    M --> [*]: Exit
+```
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    W --> C: Confirm, amount within balance
+    W --> M: Confirm, amount over balance (Insufficient balance)
+    C --> M: Done
+```
 
 ```mermaid
 stateDiagram-v2
     direction LR
     [*] --> P0
 
-    P0 --> P1: Wrong PIN
-    P1 --> P2: Wrong PIN
-    P2 --> L: Wrong PIN
+    P0 --> P1: wrong
+    P1 --> P2: wrong
+    P2 --> L: wrong
 
-    P0 --> M: Correct PIN
-    P1 --> M: Correct PIN
-    P2 --> M: Correct PIN
+    P0 --> M: correct
+    P1 --> M: correct
+    P2 --> M: correct
 
     M --> M: Check Balance
     M --> W: Cash Out
     M --> [*]: Exit
 
-    W --> C: Confirm (amount <= balance)
-    W --> M: Confirm (amount > balance)
+    W --> C: Confirm, amount within balance
+    W --> M: Confirm, amount over balance (Insufficient balance)
     C --> M: Done
-
-    L --> [*]
 ```
 
 ```mermaid
-stateDiagram-v2
-    P0: P0 - Enter MPIN
-    P1: P1 - Wrong PIN, 2 tries left
-    P2: P2 - Last try, 1 try left
-    L: L - Account locked
-    M: M - Home menu
-    W: W - Cash out
-    C: C - Transaction complete
+flowchart LR
+    P0["P0"] --> S01["01 Enter MPIN"]
+    P1["P1"] --> S02["02 Wrong PIN"]
+    P2["P2"] --> S03["03 Last Try"]
+    L["L"] --> S04["04 Locked"]
+    M["M"] --> S05["05 Home Menu"]
+    M --> S06["06 Balance"]
+    W["W"] --> S07["07 Cash Out"]
+    M --> S08["08 Insufficient"]
+    C["C"] --> S09["09 Success"]
 ```
-
-
-| Current state | Input | Next state | Output |
-|---|---|---|---|
-| P0 | Correct PIN | M | Welcome, balance shown |
-| P0 | Wrong PIN | P1 | Wrong PIN, 2 tries left |
-| P1 | Correct PIN | M | Welcome, balance shown |
-| P1 | Wrong PIN | P2 | 1 try left |
-| P2 | Correct PIN | M | Welcome, balance shown |
-| P2 | Wrong PIN | L | Account Locked |
-| M | Check Balance | M | Balance shown |
-| M | Cash Out | W | Enter amount screen |
-| M | Exit | End | Session ends |
-| W | Confirm, amount <= balance | C | Cash Out Successful, new balance |
-| W | Confirm, amount > balance | M | Insufficient balance |
-| C | Done | M | Welcome, balance shown |
