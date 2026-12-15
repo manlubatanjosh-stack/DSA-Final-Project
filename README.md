@@ -3,11 +3,11 @@
 flowchart TD
     M["<b>M = (Q, Σ, δ, q0, F)</b><br/>ATM Finite State Machine"]
 
-    Q["<b>Q: set of states</b><br/>P0, P1, P2, L, M, W, C"]
+    Q["<b>Q: set of states</b><br/>P0, P1, P2, L, M, W, C, END"]
     S["<b>Σ: input alphabet</b><br/>correct, wrong, check, cashout,<br/>exit, confirm_ok, confirm_over, done"]
     D["<b>δ: Q × Σ → Q</b><br/>transition function"]
     Q0["<b>q0: start state</b><br/>P0"]
-    F["<b>F: final states</b><br/>[fill in from your handwritten FSM]"]
+    F["<b>F: final states</b><br/>{ END }"]
 
     M --> Q
     M --> S
@@ -39,11 +39,13 @@ stateDiagram-v2
 
     M --> M: δ(M, check) = M
     M --> W: δ(M, cashout) = W
-    M --> [*]: δ(M, exit) = END
+    M --> END: δ(M, exit) = END
 
     W --> C: δ(W, confirm_ok) = C
     W --> M: δ(W, confirm_over) = M
     C --> M: δ(C, done) = M
+
+    END --> [*]
 
     classDef start fill:#007DFE,color:#ffffff,stroke:#0057B8,stroke-width:2px
     classDef wrong fill:#E53935,color:#ffffff,stroke:#B71C1C,stroke-width:2px
@@ -52,6 +54,7 @@ stateDiagram-v2
     classDef menu fill:#007DFE,color:#ffffff,stroke:#0057B8,stroke-width:2px
     classDef cash fill:#E3F2FD,color:#1A1A1A,stroke:#007DFE,stroke-width:2px
     classDef done fill:#2E7D32,color:#ffffff,stroke:#1B5E20,stroke-width:2px
+    classDef endst fill:#212121,color:#ffffff,stroke:#000000,stroke-width:2px
 
     class P0 start
     class P1 wrong
@@ -60,4 +63,5 @@ stateDiagram-v2
     class M menu
     class W cash
     class C done
+    class END endst
 ```
